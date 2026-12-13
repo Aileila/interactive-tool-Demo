@@ -1,0 +1,18 @@
+{
+  "titre": "",
+  "sous_titre": "",
+  "legende": "",
+  "recit": "",
+  "sources": "",
+  "logo": "MAQNIN_lockup_ivoire.png",
+  "cadrage": "contenir",
+  "calques": [
+    { "fichier": "01-fond.jpg", "profondeur": 0 },
+    { "fichier": "02-divan.png", "profondeur": 1 },
+    { "fichier": "03-femme-allongee.png", "profondeur": 2 },
+    { "fichier": "04-femme-assise.png", "profondeur": 3 },
+    { "fichier": "05-narguile.png", "profondeur": 4, "actif": false }
+  ],
+  "eclatement": { "rotation_x": 12, "rotation_y": 30, "ecart": 0.7, "profondeur": 0.7, "echelle_depart": 0.5 },
+  "video": { "duree": 9 }
+}

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAQNIN</title>
+<style>
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:400 500;font-display:block;src:url(fonts/eb-garamond-normal.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-style:italic;font-weight:400;font-display:block;src:url(fonts/eb-garamond-italic.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:400 500;font-display:block;src:url(fonts/jost-normal.woff2) format('woff2')}
+
+:root{
+  --ivoire:#F5F0E8; --encre:#1C1C22; --rouge:#C23B2A; --sable:#C9BAA8; --blanc:#FFFFFF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--encre);color:var(--ivoire)}
+body{font-family:'Jost',sans-serif;font-weight:400;-webkit-font-smoothing:antialiased}
+
+/* Le défilement pilote l'assemblage : la scène reste fixe pendant 4 écrans. */
+.piste{height:400vh;position:relative}
+.scene{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;
+  perspective-origin:50% 42%;
+  background:radial-gradient(120% 90% at 50% 40%, #26262d 0%, var(--encre) 62%)}
+body.video .piste{height:100vh}
+body.video .scene{position:fixed;inset:0;height:100vh}
+
+.boite{position:absolute;left:50%;top:50%;transform-style:preserve-3d;will-change:transform}
+.calque{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform,filter}
+.calque img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.calque.opaque img{border-radius:2px}
+
+.entete{position:absolute;top:0;left:0;right:0;display:flex;justify-content:center;
+  padding:clamp(18px,3.2vh,40px) 24px;z-index:5;pointer-events:none}
+.entete img{height:clamp(44px,7vh,96px);width:auto}
+
+.texte{position:absolute;left:0;right:0;bottom:0;z-index:5;text-align:center;
+  padding:0 8vw clamp(28px,6vh,90px);pointer-events:none}
+.texte h1{font-family:'EB Garamond',serif;font-weight:400;letter-spacing:.01em;line-height:1.02;
+  font-size:clamp(40px,7.4vh,120px)}
+.texte .filet{width:44px;height:1px;background:var(--rouge);margin:clamp(12px,2vh,22px) auto}
+.texte p{font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(18px,2.6vh,36px);color:var(--ivoire);opacity:.88}
+.texte .legende{font-family:'Jost',sans-serif;font-style:normal;font-weight:500;text-transform:uppercase;
+  letter-spacing:.22em;font-size:clamp(10px,1.25vh,17px);color:var(--sable);margin-top:clamp(10px,1.6vh,20px)}
+.voile{position:absolute;left:0;right:0;bottom:0;height:48%;z-index:4;pointer-events:none;
+  background:linear-gradient(to top, rgba(28,28,34,.88), rgba(28,28,34,0))}
+
+.indice{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:6;
+  font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--sable);transition:opacity .4s}
+body.video .indice{display:none}
+
+.suite{min-height:60vh;display:flex;align-items:center;justify-content:center;padding:10vh 8vw;background:var(--encre)}
+.suite p{max-width:34em;font-family:'EB Garamond',serif;font-size:clamp(20px,2.4vw,30px);line-height:1.45;text-align:center}
+.suite .sources{display:block;margin-top:2em;font-family:'Jost',sans-serif;font-size:13px;letter-spacing:.04em;color:var(--sable)}
+
+@media (prefers-reduced-motion: reduce){ .piste{height:100vh} }
+</style>
+</head>
+<body>
+<div class="piste">
+  <div class="scene" id="scene">
+    <div class="boite" id="boite"></div>
+    <div class="voile" id="voile"></div>
+    <header class="entete" id="entete"></header>
+    <div class="texte" id="texte"></div>
+    <div class="indice" id="indice">Faire défiler</div>
+  </div>
+</div>
+<section class="suite" id="suite"></section>
+
+<script>
+const SCENE = {"titre":"","sous_titre":"","legende":"","recit":"","sources":"","logo":"","cadrage":"contenir","calques":[{"fichier":"01-fond.jpg","profondeur":0},{"fichier":"02-divan.png","profondeur":1},{"fichier":"03-femme-allongee.png","profondeur":2},{"fichier":"04-femme-assise.png","profondeur":3},{"fichier":"05-narguile.png","profondeur":4,"actif":false}],"eclatement":{"rotation_x":12,"rotation_y":30,"ecart":0.7,"profondeur":0.7,"echelle_depart":0.5},"video":{"duree":9},"ratio":0.7372013651877133};
+
+// ---------- réglages ----------
+// ecart : décalage latéral entre premier et dernier calque, en fraction de la largeur.
+// profondeur : écart en Z, en fraction de la largeur.
+const R = Object.assign({rotation_x: 12, rotation_y: 30, ecart: 0.7, profondeur: 0.7, echelle_depart: 0.5}, SCENE.eclatement || {});
+const params = new URLSearchParams(location.search);
+const MODE_VIDEO = params.get('mode') === 'video';
+if (MODE_VIDEO) document.body.classList.add('video');
+
+// ---------- construction ----------
+const boite = document.getElementById('boite');
+const calques = SCENE.calques.filter(c => c.actif !== false);
+const profMax = Math.max(1, ...calques.map(c => c.profondeur));
+const els = calques.map((c, i) => {
+  const d = document.createElement('div');
+  d.className = 'calque' + (c.profondeur === 0 ? ' opaque' : '');
+  const img = document.createElement('img');
+  img.src = 'calques/' + c.fichier; img.alt = ''; img.decoding = 'sync';
+  d.appendChild(img); boite.appendChild(d);
+  return {el: d, k: c.profondeur / profMax, fond: c.profondeur === 0};
+});
+
+// Un champ vide = l'élément n'existe pas.
+const entete = document.getElementById('entete');
+if (SCENE.logo) { const l = new Image(); l.src = SCENE.logo; l.alt = 'MAQNIN'; entete.appendChild(l); }
+else entete.remove();
+
+const texte = document.getElementById('texte');
+let aTexte = false;
+if (SCENE.titre) { const h = document.createElement('h1'); h.textContent = SCENE.titre; texte.appendChild(h); aTexte = true; }
+if (SCENE.titre && (SCENE.sous_titre || SCENE.legende)) { const f = document.createElement('div'); f.className = 'filet'; texte.appendChild(f); }
+if (SCENE.sous_titre) { const p = document.createElement('p'); p.textContent = SCENE.sous_titre; texte.appendChild(p); aTexte = true; }
+if (SCENE.legende) { const p = document.createElement('p'); p.className = 'legende'; p.textContent = SCENE.legende; texte.appendChild(p); aTexte = true; }
+if (!aTexte) { texte.remove(); document.getElementById('voile').remove(); }
+
+const suite = document.getElementById('suite');
+if (SCENE.recit && !MODE_VIDEO) {
+  const p = document.createElement('p'); p.textContent = SCENE.recit;
+  if (SCENE.sources) { const s = document.createElement('span'); s.className = 'sources'; s.textContent = SCENE.sources; p.appendChild(s); }
+  suite.appendChild(p);
+} else suite.remove();
+
+// ---------- géométrie : la scène tient entière dans l'écran ----------
+const RATIO = SCENE.ratio; // largeur / hauteur des calques
+function dimensionner() {
+  const W = innerWidth, H = innerHeight;
+  let w = W, h = W / RATIO;
+  if (h > H) { h = H; w = h * RATIO; }
+  if (SCENE.cadrage === 'couvrir') { w = Math.max(W, H * RATIO); h = w / RATIO; }
+  boite.style.width = w + 'px'; boite.style.height = h + 'px';
+  boite.style.marginLeft = (-w / 2) + 'px'; boite.style.marginTop = (-h / 2) + 'px';
+  // Perspective et échelle de départ suivent l'écran : la pile éclatée reste dans le cadre.
+  document.getElementById('scene').style.perspective = (Math.max(w, h) * 2.4) + 'px';
+  return {w, h, s0: 1, ox: 0, oy: 0};
+}
+// Mesure la pile éclatée à l'échelle 1, puis choisit l'échelle et le décalage qui la cadrent.
+function calibrer() {
+  taille = dimensionner();
+  rendre(0, 0, 0);
+  let g = Infinity, d = -Infinity, hau = Infinity, b = -Infinity;
+  els.forEach(c => { const r = c.el.getBoundingClientRect(); g = Math.min(g, r.left); d = Math.max(d, r.right); hau = Math.min(hau, r.top); b = Math.max(b, r.bottom); });
+  const W = innerWidth, H = innerHeight;
+  const s0 = Math.min(R.echelle_depart, .9 * W / (d - g), .8 * H / (b - hau));
+  taille.s0 = s0; taille.ox = (W / 2 - (g + d) / 2) * s0; taille.oy = (H / 2 - (hau + b) / 2) * s0;
+}
+let taille;
+addEventListener('resize', () => { calibrer(); rendre(dernier.p, dernier.flot, dernier.txt); });
+
+// ---------- rendu ----------
+const lisse = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const borne = x => Math.min(1, Math.max(0, x));
+let dernier = {p: 0, flot: 0, txt: 0};
+
+// p : 0 = éclaté, 1 = assemblé. flot : léger balancement. txt : apparition du texte.
+function rendre(p, flot = 0, txt = 0) {
+  dernier = {p, flot, txt};
+  const e = lisse(borne(p)), x = 1 - e;
+  const s = taille.s0 + (1 - taille.s0) * e;
+  const ry = R.rotation_y * x + Math.sin(flot) * 3 * x;
+  const rx = R.rotation_x * x + Math.cos(flot * .8) * 1.5 * x;
+  boite.style.transform = `translate(${(taille.ox || 0) * x}px, ${(taille.oy || 0) * x}px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(${s}, ${s}, ${s})`;
+  const W = taille.w, H = taille.h;
+  els.forEach(c => {
+    const m = c.k - .5; // de -0.5 (fond) à +0.5 (premier plan) : la pile reste centrée
+    const z = m * R.profondeur * W * x;
+    const dx = m * R.ecart * W * x;
+    const dy = m * R.ecart * .28 * H * x;
+    c.el.style.transform = `translate3d(${dx}px, ${dy}px, ${z}px)`;
+    if (c.fond) c.el.style.boxShadow = `0 ${40 * x}px ${90 * x}px rgba(0,0,0,${.55 * x})`;
+    else c.el.style.filter = x > .01 ? `drop-shadow(0 ${26 * x}px ${30 * x}px rgba(0,0,0,${.6 * x}))` : 'none';
+  });
+  const t = lisse(borne(txt));
+  if (texte.isConnected) { texte.style.opacity = t; texte.style.transform = `translateY(${(1 - t) * 18}px)`; }
+  const v = document.getElementById('voile'); if (v) v.style.opacity = t;
+  if (entete.isConnected) entete.style.opacity = t;
+}
+
+// ---------- chronologie vidéo (boucle) ----------
+const D = (SCENE.video && SCENE.video.duree) || 9;
+function etatVideo(sec) {
+  const a = sec / D; // fraction de la boucle
+  let p, txt;
+  if (a < .10) p = 0;                       // éclaté, respire
+  else if (a < .45) p = (a - .10) / .35;    // assemblage
+  else if (a < .78) p = 1;                  // tenue
+  else if (a < .96) p = 1 - (a - .78) / .18;// retour à l'éclaté
+  else p = 0;
+  txt = a < .42 ? 0 : a < .52 ? (a - .42) / .10 : a < .76 ? 1 : a < .82 ? 1 - (a - .76) / .06 : 0;
+  return {p, flot: sec / D * Math.PI * 2, txt};
+}
+window.rendreTemps = sec => { const s = etatVideo(sec); rendre(s.p, s.flot, s.txt); };
+window.pretAFilmer = async () => { await document.fonts.ready; await Promise.all([...document.images].map(i => i.decode().catch(() => {}))); calibrer(); return true; };
+
+// ---------- pilotage ----------
+calibrer();
+if (MODE_VIDEO) {
+  rendreTemps(0);
+  if (!params.has('fige')) { const t0 = performance.now(); const boucle = () => { rendreTemps(((performance.now() - t0) / 1000) % D); requestAnimationFrame(boucle); }; requestAnimationFrame(boucle); }
+} else if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  rendre(1, 0, 1); document.getElementById('indice').remove();
+} else {
+  const piste = document.querySelector('.piste'), indice = document.getElementById('indice');
+  let flot = 0;
+  const tick = () => {
+    const course = piste.offsetHeight - innerHeight;
+    const a = borne(scrollY / course);
+    const p = borne(a / .7), txt = borne((a - .62) / .2);
+    flot += .012;
+    rendre(p, flot, txt);
+    indice.style.opacity = a > .05 ? 0 : 1;
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
