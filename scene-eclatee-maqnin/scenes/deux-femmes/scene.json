@@ -124,6 +124,52 @@
       }
     },
     {
+      "titre": "Le coussin",
+      "texte": "Un coussin carré, bordé d'un passepoil doré, couvert d'un décor végétal symétrique : une grande fleur au centre, encadrée de feuillages qui se répondent. Avec les traversins et les étoffes jetées, il fait du divan un lieu où l'on s'assoit, s'adosse et s'endort, comme la seconde femme.",
+      "fiche": {
+        "source": "02-divan.png",
+        "decoupe": [
+          185,
+          450,
+          580,
+          810
+        ],
+        "detourer": true,
+        "alt": "Un coussin rouge à grands motifs floraux dorés",
+        "champs": [
+          {
+            "nom": "Dans la scène",
+            "valeur": "Sur le divan, derrière la femme assise"
+          },
+          {
+            "nom": "Décor",
+            "valeur": "Grands motifs végétaux or sur fond rouge"
+          },
+          {
+            "nom": "Statut",
+            "valeur": "Détail d'une image de création, sans modèle historique identifié"
+          }
+        ],
+        "reperes": [
+          {
+            "x": 0.4,
+            "y": 0.44,
+            "texte": "La fleur centrale, cœur du motif."
+          },
+          {
+            "x": 0.64,
+            "y": 0.3,
+            "texte": "Des feuillages en miroir, de part et d'autre de la fleur."
+          },
+          {
+            "x": 0.86,
+            "y": 0.6,
+            "texte": "Le passepoil doré qui borde le coussin."
+          }
+        ]
+      }
+    },
+    {
       "calques": [
         "04-femme-assise.png"
       ],
@@ -155,6 +201,92 @@
           "titre": "Leyla Belkaïd, Algéroises. Histoire d'un costume méditerranéen, Edisud, 1998"
         }
       ]
+    },
+    {
+      "titre": "Le voile des manches",
+      "texte": "Les manches sont faites d'un voile si fin qu'on voit au travers, semé de petites fleurs d'or. Elles rappellent l'usage de porter la veste sur une chemise fine aux manches de tulle brodé, attesté notamment à Constantine à la fin du XIXe siècle.",
+      "sources": [
+        {
+          "titre": "Tenue traditionnelle de femme juive en Algérie, Constantine, MAHJ",
+          "url": "https://mahj.org/en/decouvrir-collections-oeuvres-clefs/traditional-costume-jewish-woman-algeria"
+        }
+      ],
+      "fiche": {
+        "source": "04-femme-assise.png",
+        "decoupe": [
+          688,
+          440,
+          808,
+          525
+        ],
+        "alt": "Un voile transparent semé de petites fleurs dorées",
+        "champs": [
+          {
+            "nom": "Dans la scène",
+            "valeur": "Manches de la femme assise"
+          },
+          {
+            "nom": "Décor",
+            "valeur": "Petites fleurs dorées semées sur un voile transparent"
+          },
+          {
+            "nom": "Statut",
+            "valeur": "Détail d'une image de création, sans modèle historique identifié"
+          }
+        ],
+        "reperes": [
+          {
+            "x": 0.3,
+            "y": 0.3,
+            "texte": "Une fleur dorée, répétée sur tout le voile."
+          },
+          {
+            "x": 0.62,
+            "y": 0.68,
+            "texte": "Les plis du voile, qui gonflent la manche."
+          }
+        ]
+      }
+    },
+    {
+      "titre": "L'étoffe du pantalon",
+      "texte": "Un tissu à fleurs rouges, bleues et brunes, assez souple pour tomber en plis amples autour des jambes avant de se resserrer sous le genou.",
+      "fiche": {
+        "source": "04-femme-assise.png",
+        "decoupe": [
+          330,
+          925,
+          450,
+          1000
+        ],
+        "alt": "Une étoffe à fleurs rouges et bleues sur fond beige",
+        "champs": [
+          {
+            "nom": "Dans la scène",
+            "valeur": "Pantalon de la femme assise"
+          },
+          {
+            "nom": "Décor",
+            "valeur": "Fleurs rouges et bleues sur fond beige"
+          },
+          {
+            "nom": "Statut",
+            "valeur": "Détail d'une image de création, sans modèle historique identifié"
+          }
+        ],
+        "reperes": [
+          {
+            "x": 0.58,
+            "y": 0.38,
+            "texte": "Une fleur rouge, le motif dominant."
+          },
+          {
+            "x": 0.18,
+            "y": 0.3,
+            "texte": "Des feuilles bleu-gris entre les fleurs."
+          }
+        ]
+      }
     },
     {
       "calques": [

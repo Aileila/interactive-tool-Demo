@@ -24,6 +24,18 @@ def a_de_la_transparence(im: Image.Image) -> bool:
     return im.getchannel("A").getextrema()[0] < 250
 
 
+def garder_objet_principal(im: Image.Image) -> Image.Image:
+    """Ne garde que la plus grande zone opaque : supprime les fragments voisins."""
+    import numpy as np
+    from scipy import ndimage
+    a = np.array(im)
+    zones, n = ndimage.label(a[..., 3] > 0)
+    if n > 1:
+        tailles = ndimage.sum(np.ones_like(zones), zones, range(1, n + 1))
+        a[..., 3][zones != 1 + int(np.argmax(tailles))] = 0
+    return Image.fromarray(a)
+
+
 def detourer(im: Image.Image) -> Image.Image:
     from rembg import remove, new_session  # chargé seulement si besoin
     return remove(im.convert("RGB"), session=new_session("isnet-general-use"))
@@ -94,13 +106,25 @@ def main(scene_dir: str, sortie_dir: str) -> None:
                 im = detourer(im)
             etat = "objet fourni"
         elif f.get("decoupe"):
-            im = Image.open(scene / "sources" / f["source"]).crop(tuple(f["decoupe"]))
+            im = Image.open(scene / "sources" / f["source"]).convert("RGBA").crop(tuple(f["decoupe"]))
             etat = "découpé dans " + f["source"]
+            if f.get("detourer"):
+                blanc = Image.new("RGBA", im.size, "white")
+                blanc.alpha_composite(im)
+                im = detourer(blanc)
+                # Nettoie les voiles résiduels laissés par le détourage.
+                im.putalpha(im.getchannel("A").point(lambda a: 0 if a < 40 else a))
+                im = garder_objet_principal(im)
+                etat += ", détouré : à vérifier à l'œil"
         else:
             sys.exit(f"ERREUR fiche {i + 1} : il faut \"image\" ou \"decoupe\".")
         if im.width < LARGEUR_FICHE:  # agrandit les petites découpes, avec une légère accentuation
             im = im.resize((LARGEUR_FICHE, round(im.height * LARGEUR_FICHE / im.width)), Image.LANCZOS)
             im = im.filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=2))
+        if im.mode == "RGBA" and not f.get("detourer") and not f.get("image"):
+            fond_blanc = Image.new("RGBA", im.size, "white")  # échantillon : on pose le tissu sur blanc
+            fond_blanc.alpha_composite(im)
+            im = fond_blanc.convert("RGB")
         transparent = im.mode == "RGBA" and a_de_la_transparence(im)
         nom = f"fiche-{i + 1}." + ("png" if transparent else "jpg")
         (im if transparent else im.convert("RGB")).save(sortie / nom, **({} if transparent else {"quality": 92}))
