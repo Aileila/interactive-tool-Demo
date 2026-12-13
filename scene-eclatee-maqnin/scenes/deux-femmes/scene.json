@@ -6,14 +6,130 @@
   "sources": "",
   "logo": "MAQNIN_lockup_ivoire.png",
   "cadrage": "contenir",
-  "fond_flou": { "calque": "01-fond.jpg", "flou": 2.5, "voile": 0.5 },
+  "fond_flou": {
+    "calque": "01-fond.jpg",
+    "flou": 2.5,
+    "voile": 0.5
+  },
   "calques": [
-    { "fichier": "01-fond.jpg", "profondeur": 0 },
-    { "fichier": "02-divan.png", "profondeur": 1 },
-    { "fichier": "03-femme-allongee.png", "profondeur": 2 },
-    { "fichier": "04-femme-assise.png", "profondeur": 3 },
-    { "fichier": "05-narguile.png", "profondeur": 4, "actif": false }
+    {
+      "fichier": "01-fond.jpg",
+      "profondeur": 0
+    },
+    {
+      "fichier": "02-divan.png",
+      "profondeur": 1
+    },
+    {
+      "fichier": "03-femme-allongee.png",
+      "profondeur": 2
+    },
+    {
+      "fichier": "04-femme-assise.png",
+      "profondeur": 3
+    },
+    {
+      "fichier": "05-narguile.png",
+      "profondeur": 4,
+      "actif": false
+    }
   ],
-  "eclatement": { "rotation_x": 12, "rotation_y": 30, "ecart": 0.7, "profondeur": 0.7, "echelle_depart": 0.5 },
-  "video": { "duree": 9 }
+  "eclatement": {
+    "rotation_x": 12,
+    "rotation_y": 30,
+    "ecart": 0.7,
+    "profondeur": 0.7,
+    "echelle_depart": 0.5
+  },
+  "video": {
+    "duree": 9
+  },
+  "visite": [
+    {
+      "calques": [
+        "01-fond.jpg"
+      ],
+      "focus": [
+        0.42,
+        0.32
+      ],
+      "zoom": 1.35,
+      "titre": "Le mur de faïence",
+      "texte": "Dans les maisons d'Alger de l'époque ottomane, les murs des patios et le bas des murs se couvraient de carreaux de faïence, souvent importés d'Italie, d'Espagne ou de Delft. Le palais Dar Mustapha Pacha, bâti vers 1798-1799, en compte plus de 500 000. Le mur de cette scène, aux motifs floraux bleus et ocre, reprend ce goût du décor de céramique, sans copier un modèle connu.",
+      "sources": [
+        {
+          "titre": "Dar Mustapha Pacha, Wikipédia",
+          "url": "https://en.wikipedia.org/wiki/Dar_Mustapha_Pacha"
+        },
+        {
+          "titre": "Palais Mustapha Pacha, Le Routard",
+          "url": "https://www.routard.com/fr/guide/afrique/algerie/cote-algerienne/alger/palais-mustapha-pacha"
+        }
+      ]
+    },
+    {
+      "calques": [
+        "04-femme-assise.png"
+      ],
+      "focus": [
+        0.5,
+        0.44
+      ],
+      "zoom": 1.9,
+      "titre": "La veste",
+      "texte": "Sa veste ouverte, bordée d'or et ponctuée de boutons dorés, évoque la ghlila : une veste algéroise de velours ou de brocart, brodée de fils d'or, au large décolleté. Au XIXe siècle, la ghlila donne naissance au karakou, une veste cintrée pensée d'emblée comme tenue de cérémonie. Les manches transparentes rappellent l'usage de porter la veste sur une chemise fine aux manches de tulle brodé.",
+      "sources": [
+        {
+          "titre": "Ghlila, Wikipédia",
+          "url": "https://en.wikipedia.org/wiki/Ghlila"
+        },
+        {
+          "titre": "Karakou, Wikipédia",
+          "url": "https://en.wikipedia.org/wiki/Karakou"
+        },
+        {
+          "titre": "Tenue traditionnelle de femme juive en Algérie, Constantine, MAHJ",
+          "url": "https://mahj.org/en/decouvrir-collections-oeuvres-clefs/traditional-costume-jewish-woman-algeria"
+        },
+        {
+          "titre": "Le karakou algérois, Algérie360",
+          "url": "https://www.algerie360.com/le-karakou-algerois-2/"
+        },
+        {
+          "titre": "Leyla Belkaïd, Algéroises. Histoire d'un costume méditerranéen, Edisud, 1998"
+        }
+      ]
+    },
+    {
+      "calques": [
+        "03-femme-allongee.png",
+        "04-femme-assise.png"
+      ],
+      "focus": [
+        0.62,
+        0.3
+      ],
+      "zoom": 1.55,
+      "titre": "Les deux femmes",
+      "texte": "L'une veille, l'autre s'est endormie. Ici, rien ne se donne en spectacle : c'est un après-midi ordinaire, une intimité entre deux femmes, dans la fraîcheur d'une pièce carrelée."
+    }
+  ],
+  "cloture": {
+    "titre": "À propos de cette image",
+    "texte": "En 1834, Eugène Delacroix expose Femmes d'Alger dans leur appartement. Il l'a peinte après avoir pu entrer, à Alger en 1832, dans un intérieur fermé aux regards étrangers. Le tableau, aujourd'hui au Louvre, a longtemps fixé l'image des Algéroises vues de l'extérieur. Cette scène reprend ce décor pour retourner la question : qui regarde, et pour raconter quoi ?",
+    "sources": [
+      {
+        "titre": "Notice Joconde, Louvre INV 3824",
+        "url": "https://pop.culture.gouv.fr/notice/joconde/000PE000939"
+      },
+      {
+        "titre": "Les Femmes d'Alger de Delacroix retrouvent leurs couleurs, Louvre",
+        "url": "https://www.louvre.fr/decouvrir/vie-du-musee/les-femmes-d-alger-de-delacroix-retrouvent-leurs-couleurs"
+      },
+      {
+        "titre": "Women of Algiers, Wikipédia",
+        "url": "https://en.wikipedia.org/wiki/Women_of_Algiers"
+      }
+    ]
+  }
 }

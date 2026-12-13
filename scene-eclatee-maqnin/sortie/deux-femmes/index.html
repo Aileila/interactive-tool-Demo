@@ -56,24 +56,58 @@ body.video .indice{display:none}
 .suite p{max-width:34em;font-family:'EB Garamond',serif;font-size:clamp(20px,2.4vw,30px);line-height:1.45;text-align:center}
 .suite .sources{display:block;margin-top:2em;font-family:'Jost',sans-serif;font-size:13px;letter-spacing:.04em;color:var(--sable)}
 
-@media (prefers-reduced-motion: reduce){ .piste{height:100vh} }
+/* ---------- mode musée : visite guidée au défilement ---------- */
+.camera{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 50%;will-change:transform}
+body.musee .piste{height:230vh}
+body.musee .scene{position:fixed;inset:0;height:100vh;height:100lvh}
+.visite{position:relative;z-index:10}
+.etape{min-height:135vh;display:flex;align-items:center;justify-content:flex-end;padding:0 clamp(20px,6vw,96px)}
+.cartel{width:min(440px,100%);background:var(--ivoire);color:var(--encre);padding:clamp(24px,3vw,40px);
+  box-shadow:0 30px 80px rgba(0,0,0,.45);border-radius:2px}
+.cartel .filet{width:36px;height:2px;background:var(--rouge);margin-bottom:22px}
+.cartel h2{font-family:'EB Garamond',serif;font-weight:500;font-size:clamp(28px,2.6vw,38px);line-height:1.08;margin-bottom:16px}
+.cartel p{font-size:17px;line-height:1.62}
+.cartel details{margin-top:20px;border-top:1px solid var(--sable);padding-top:14px}
+.cartel summary{cursor:pointer;font-size:14px;font-weight:500;min-height:44px;display:flex;align-items:center;list-style:none}
+.cartel summary::-webkit-details-marker{display:none}
+.cartel summary::after{content:'+';margin-left:auto;font-size:20px;line-height:1}
+.cartel details[open] summary::after{content:'−'}
+.cartel ul{list-style:none;padding:4px 0 0}
+.cartel li{font-size:14px;line-height:1.5;margin:8px 0}
+.cartel a,.fin a{color:inherit;text-decoration-color:var(--rouge);text-underline-offset:3px}
+.cartel a:focus-visible,.fin a:focus-visible,.cartel summary:focus-visible{outline:2px solid var(--rouge);outline-offset:3px}
+.fin{position:relative;z-index:10;background:var(--ivoire);color:var(--encre);padding:clamp(72px,14vh,160px) clamp(20px,8vw,120px)}
+.fin .col{max-width:680px;margin:0 auto}
+.fin .filet{width:36px;height:2px;background:var(--rouge);margin-bottom:26px}
+.fin h2{font-family:'EB Garamond',serif;font-weight:500;font-size:clamp(34px,4.4vw,56px);line-height:1.05;margin-bottom:24px}
+.fin p{font-family:'EB Garamond',serif;font-size:clamp(20px,1.9vw,24px);line-height:1.55}
+.fin h3{font-size:14px;font-weight:500;margin:48px 0 8px;padding-top:20px;border-top:1px solid var(--sable)}
+.fin li{font-size:15px;line-height:1.5;margin:8px 0;list-style:none}
+@media (max-width: 899px){
+  .etape{align-items:flex-end;justify-content:center;padding:0 12px 14px}
+  .cartel{padding:22px 22px 18px}
+  .cartel p{font-size:16px}
+}
+@media (prefers-reduced-motion: reduce){ .piste{height:100vh} body.musee .piste{height:100vh} }
 </style>
 </head>
 <body>
 <div class="piste">
   <div class="scene" id="scene">
     <div class="ambiance" id="ambiance"><img alt=""><div class="voile-ambiance" id="voileAmbiance"></div></div>
-    <div class="boite" id="boite"></div>
+    <div class="camera" id="camera"><div class="boite" id="boite"></div></div>
     <div class="voile" id="voile"></div>
     <header class="entete" id="entete"></header>
     <div class="texte" id="texte"></div>
     <div class="indice" id="indice">Faire défiler</div>
   </div>
 </div>
+<main class="visite" id="visite"></main>
+<section class="fin" id="fin"></section>
 <section class="suite" id="suite"></section>
 
 <script>
-const SCENE = {"titre":"","sous_titre":"","legende":"","recit":"","sources":"","logo":"","cadrage":"contenir","fond_flou":{"fichier":"fond-flou.jpg","voile":0.5},"calques":[{"fichier":"01-fond.jpg","profondeur":0},{"fichier":"02-divan.png","profondeur":1},{"fichier":"03-femme-allongee.png","profondeur":2},{"fichier":"04-femme-assise.png","profondeur":3},{"fichier":"05-narguile.png","profondeur":4,"actif":false}],"eclatement":{"rotation_x":12,"rotation_y":30,"ecart":0.7,"profondeur":0.7,"echelle_depart":0.5},"video":{"duree":9},"ratio":0.7372013651877133};
+const SCENE = {"titre":"","sous_titre":"","legende":"","recit":"","sources":"","logo":"","cadrage":"contenir","fond_flou":{"fichier":"fond-flou.jpg","voile":0.5},"calques":[{"fichier":"01-fond.jpg","profondeur":0},{"fichier":"02-divan.png","profondeur":1},{"fichier":"03-femme-allongee.png","profondeur":2},{"fichier":"04-femme-assise.png","profondeur":3},{"fichier":"05-narguile.png","profondeur":4,"actif":false}],"eclatement":{"rotation_x":12,"rotation_y":30,"ecart":0.7,"profondeur":0.7,"echelle_depart":0.5},"video":{"duree":9},"visite":[{"calques":["01-fond.jpg"],"focus":[0.42,0.32],"zoom":1.35,"titre":"Le mur de faïence","texte":"Dans les maisons d'Alger de l'époque ottomane, les murs des patios et le bas des murs se couvraient de carreaux de faïence, souvent importés d'Italie, d'Espagne ou de Delft. Le palais Dar Mustapha Pacha, bâti vers 1798-1799, en compte plus de 500 000. Le mur de cette scène, aux motifs floraux bleus et ocre, reprend ce goût du décor de céramique, sans copier un modèle connu.","sources":[{"titre":"Dar Mustapha Pacha, Wikipédia","url":"https://en.wikipedia.org/wiki/Dar_Mustapha_Pacha"},{"titre":"Palais Mustapha Pacha, Le Routard","url":"https://www.routard.com/fr/guide/afrique/algerie/cote-algerienne/alger/palais-mustapha-pacha"}]},{"calques":["04-femme-assise.png"],"focus":[0.5,0.44],"zoom":1.9,"titre":"La veste","texte":"Sa veste ouverte, bordée d'or et ponctuée de boutons dorés, évoque la ghlila : une veste algéroise de velours ou de brocart, brodée de fils d'or, au large décolleté. Au XIXe siècle, la ghlila donne naissance au karakou, une veste cintrée pensée d'emblée comme tenue de cérémonie. Les manches transparentes rappellent l'usage de porter la veste sur une chemise fine aux manches de tulle brodé.","sources":[{"titre":"Ghlila, Wikipédia","url":"https://en.wikipedia.org/wiki/Ghlila"},{"titre":"Karakou, Wikipédia","url":"https://en.wikipedia.org/wiki/Karakou"},{"titre":"Tenue traditionnelle de femme juive en Algérie, Constantine, MAHJ","url":"https://mahj.org/en/decouvrir-collections-oeuvres-clefs/traditional-costume-jewish-woman-algeria"},{"titre":"Le karakou algérois, Algérie360","url":"https://www.algerie360.com/le-karakou-algerois-2/"},{"titre":"Leyla Belkaïd, Algéroises. Histoire d'un costume méditerranéen, Edisud, 1998"}]},{"calques":["03-femme-allongee.png","04-femme-assise.png"],"focus":[0.62,0.3],"zoom":1.55,"titre":"Les deux femmes","texte":"L'une veille, l'autre s'est endormie. Ici, rien ne se donne en spectacle : c'est un après-midi ordinaire, une intimité entre deux femmes, dans la fraîcheur d'une pièce carrelée."}],"cloture":{"titre":"À propos de cette image","texte":"En 1834, Eugène Delacroix expose Femmes d'Alger dans leur appartement. Il l'a peinte après avoir pu entrer, à Alger en 1832, dans un intérieur fermé aux regards étrangers. Le tableau, aujourd'hui au Louvre, a longtemps fixé l'image des Algéroises vues de l'extérieur. Cette scène reprend ce décor pour retourner la question : qui regarde, et pour raconter quoi ?","sources":[{"titre":"Notice Joconde, Louvre INV 3824","url":"https://pop.culture.gouv.fr/notice/joconde/000PE000939"},{"titre":"Les Femmes d'Alger de Delacroix retrouvent leurs couleurs, Louvre","url":"https://www.louvre.fr/decouvrir/vie-du-musee/les-femmes-d-alger-de-delacroix-retrouvent-leurs-couleurs"},{"titre":"Women of Algiers, Wikipédia","url":"https://en.wikipedia.org/wiki/Women_of_Algiers"}]},"ratio":0.7372013651877133};
 
 // ---------- réglages ----------
 // ecart : décalage latéral entre premier et dernier calque, en fraction de la largeur.
@@ -120,6 +154,84 @@ if (SCENE.recit && !MODE_VIDEO) {
   suite.appendChild(p);
 } else suite.remove();
 
+// ---------- mode musée ----------
+const tige = f => String(f).replace(/\.[^.]+$/, '');
+const VISITE = (!MODE_VIDEO && Array.isArray(SCENE.visite) && SCENE.visite.length) ? SCENE.visite : null;
+const sourcesHTML = (liste) => {
+  const ul = document.createElement('ul');
+  liste.forEach(src => {
+    const li = document.createElement('li');
+    if (src.url) { const a = document.createElement('a'); a.href = src.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = src.titre; li.appendChild(a); }
+    else li.textContent = src.titre;
+    ul.appendChild(li);
+  });
+  return ul;
+};
+const visiteEl = document.getElementById('visite'), finEl = document.getElementById('fin');
+let etapeActive = -1;
+if (VISITE) {
+  document.body.classList.add('musee');
+  VISITE.forEach((et, i) => {
+    const sec = document.createElement('section'); sec.className = 'etape'; sec.dataset.i = i;
+    const art = document.createElement('article'); art.className = 'cartel';
+    art.appendChild(Object.assign(document.createElement('div'), {className: 'filet'}));
+    if (et.titre) art.appendChild(Object.assign(document.createElement('h2'), {textContent: et.titre}));
+    if (et.texte) art.appendChild(Object.assign(document.createElement('p'), {textContent: et.texte}));
+    if (et.sources && et.sources.length) {
+      const det = document.createElement('details');
+      det.appendChild(Object.assign(document.createElement('summary'), {textContent: `Sources (${et.sources.length})`}));
+      det.appendChild(sourcesHTML(et.sources)); art.appendChild(det);
+    }
+    sec.appendChild(art); visiteEl.appendChild(sec);
+  });
+  const io = new IntersectionObserver(entrees => entrees.forEach(en => { if (en.isIntersecting) etapeActive = +en.target.dataset.i; }),
+    {rootMargin: '-45% 0px -45% 0px'});
+  visiteEl.querySelectorAll('.etape').forEach(e => io.observe(e));
+  const cl = SCENE.cloture;
+  if (cl && (cl.titre || cl.texte)) {
+    const col = document.createElement('div'); col.className = 'col';
+    col.appendChild(Object.assign(document.createElement('div'), {className: 'filet'}));
+    if (cl.titre) col.appendChild(Object.assign(document.createElement('h2'), {textContent: cl.titre}));
+    if (cl.texte) col.appendChild(Object.assign(document.createElement('p'), {textContent: cl.texte}));
+    if (cl.sources && cl.sources.length) { col.appendChild(Object.assign(document.createElement('h3'), {textContent: 'Sources'})); col.appendChild(sourcesHTML(cl.sources)); }
+    finEl.appendChild(col);
+  } else finEl.remove();
+} else { visiteEl.remove(); finEl.remove(); }
+
+// État de la caméra et des calques, lissé à chaque image.
+const camera = document.getElementById('camera');
+const vis = {tx: 0, ty: 0, s: 1, sombre: 0, calques: calques.map(() => ({avance: 0, eclat: 1, opacite: 1}))};
+function cibleVisite() {
+  const W = innerWidth, H = innerHeight, large = W >= 900;
+  const cible = {tx: 0, ty: 0, s: 1, sombre: 0, calques: calques.map(() => ({avance: 0, eclat: 1, opacite: 1}))};
+  if (!VISITE || etapeActive < 0) return cible;
+  const et = VISITE[etapeActive];
+  const s = et.zoom || 1, f = et.focus || [.5, .5];
+  // Le point fixé se place à gauche sur ordinateur, en haut sur téléphone ; le cartel occupe le reste.
+  const sx = large ? W * .3 : W / 2, sy = large ? H / 2 : H * .3;
+  cible.s = s;
+  cible.tx = sx - W / 2 - s * (f[0] - .5) * taille.w;
+  cible.ty = sy - H / 2 - s * (f[1] - .5) * taille.h;
+  cible.sombre = 1;
+  const vises = (et.calques || []).map(tige);
+  const idx = calques.map((c, i) => vises.includes(tige(c.fichier)) ? i : -1).filter(i => i >= 0);
+  if (idx.length) {
+    const plusProfond = Math.min(...idx.map(i => calques[i].profondeur));
+    calques.forEach((c, i) => {
+      if (idx.includes(i)) cible.calques[i] = {avance: idx.length === 1 && !els[i].fond ? 1 : 0, eclat: 1, opacite: 1};
+      else cible.calques[i] = {avance: 0, eclat: .38, opacite: c.profondeur > plusProfond ? .16 : 1};
+    });
+  }
+  return cible;
+}
+const REDUIT = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function suivreVisite() {
+  const c = cibleVisite(), k = REDUIT ? 1 : .075;
+  const l = (a, b) => a + (b - a) * k;
+  vis.tx = l(vis.tx, c.tx); vis.ty = l(vis.ty, c.ty); vis.s = l(vis.s, c.s); vis.sombre = l(vis.sombre, c.sombre);
+  vis.calques.forEach((v, i) => { v.avance = l(v.avance, c.calques[i].avance); v.eclat = l(v.eclat, c.calques[i].eclat); v.opacite = l(v.opacite, c.calques[i].opacite); });
+}
+
 // ---------- géométrie : la scène tient entière dans l'écran ----------
 const RATIO = SCENE.ratio; // largeur / hauteur des calques
 function dimensionner() {
@@ -165,14 +277,22 @@ function rendre(p, flot = 0, txt = 0) {
     const z = m * R.profondeur * W * x;
     const dx = m * R.ecart * W * x;
     const dy = m * R.ecart * .28 * H * x;
-    c.el.style.transform = `translate3d(${dx}px, ${dy}px, ${z}px)`;
+    const v = vis.calques[els.indexOf(c)];
+    const za = v.avance * .08 * W; // le calque étudié avance vers le visiteur
+    c.el.style.transform = `translate3d(${dx}px, ${dy}px, ${z + za}px)`;
+    c.el.style.opacity = v.opacite;
+    const ombre = Math.max(x, v.avance * .7);
+    const fl = [];
+    if (v.eclat < .995) fl.push(`brightness(${v.eclat}) saturate(${.5 + .5 * v.eclat})`);
     if (c.fond) c.el.style.boxShadow = `0 ${40 * x}px ${90 * x}px rgba(0,0,0,${.55 * x})`;
-    else c.el.style.filter = x > .01 ? `drop-shadow(0 ${26 * x}px ${30 * x}px rgba(0,0,0,${.6 * x}))` : 'none';
+    else if (ombre > .01) fl.push(`drop-shadow(0 ${26 * ombre}px ${30 * ombre}px rgba(0,0,0,${.6 * ombre}))`);
+    c.el.style.filter = fl.length ? fl.join(' ') : 'none';
   });
+  camera.style.transform = `translate(${vis.tx}px, ${vis.ty}px) scale(${vis.s})`;
   // L'ambiance glisse à l'inverse de la pile et s'éclaircit quand la scène s'assemble.
   if (ambiance.isConnected) {
     ambiance.style.transform = `translate(${-ry * .5}px, ${rx * .4}px) scale(${1.06 - .04 * e})`;
-    voileA.style.opacity = SCENE.fond_flou.voile + (1 - SCENE.fond_flou.voile) * x * .25;
+    voileA.style.opacity = Math.min(1, SCENE.fond_flou.voile + (1 - SCENE.fond_flou.voile) * (x * .25 + vis.sombre * .45));
   }
   const t = lisse(borne(txt));
   if (texte.isConnected) { texte.style.opacity = t; texte.style.transform = `translateY(${(1 - t) * 18}px)`; }
@@ -203,15 +323,19 @@ if (MODE_VIDEO) {
   if (!params.has('fige')) { const t0 = performance.now(); const boucle = () => { rendreTemps(((performance.now() - t0) / 1000) % D); requestAnimationFrame(boucle); }; requestAnimationFrame(boucle); }
 } else if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
   rendre(1, 0, 1); document.getElementById('indice').remove();
+  if (VISITE) { const t = () => { suivreVisite(); rendre(1, 0, etapeActive < 0 ? 1 : 0); requestAnimationFrame(t); }; requestAnimationFrame(t); }
 } else {
   const piste = document.querySelector('.piste'), indice = document.getElementById('indice');
   let flot = 0;
   const tick = () => {
     const course = piste.offsetHeight - innerHeight;
     const a = borne(scrollY / course);
-    const p = borne(a / .7), txt = borne((a - .62) / .2);
+    if (VISITE && scrollY < course) etapeActive = -1; // retour à l'arrivée
+    const p = borne(a / (VISITE ? .8 : .7)), txt = borne((a - (VISITE ? .7 : .62)) / .2);
     flot += .012;
-    rendre(p, flot, txt);
+    suivreVisite();
+    // Pendant la visite, le titre d'arrivée s'efface pour laisser parler les cartels.
+    rendre(p, flot, VISITE && etapeActive >= 0 ? 0 : txt);
     indice.style.opacity = a > .05 ? 0 : 1;
     requestAnimationFrame(tick);
   };

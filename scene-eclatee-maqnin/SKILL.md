@@ -35,7 +35,15 @@ L'effet : les calques d'une image flottent en 3D devant leur propre décor flout
 | `cadrage` | `contenir` (la scène entière est visible) ou `couvrir` (elle remplit l'écran et ses bords sont rognés). |
 | `calques` | `fichier`, `profondeur` (0 = fond) et `actif: false` pour écarter un calque sans le supprimer. |
 | `eclatement` | `rotation_x`, `rotation_y` (inclinaison en degrés), `ecart` (décalage latéral), `profondeur` (écart en Z), `echelle_depart`. |
+| `visite` | **Mode musée.** Liste d'étapes : `calques` (fichiers mis en avant), `focus` ([x, y] du point fixé, de 0 à 1), `zoom`, `titre`, `texte`, `sources` ([{`titre`, `url`}]). Sans ce champ, la page reste une simple scène qui s'assemble. |
+| `cloture` | Dernière section en ivoire : `titre`, `texte`, `sources`. |
 | `video.duree` | Durée d'une boucle, en secondes (9 par défaut). |
+
+## Mode musée
+
+À l'arrivée, la scène s'assemble. La visite commence ensuite : l'image reste fixe (à gauche sur ordinateur, en haut sur téléphone) et chaque cartel qui défile déclenche son étape. La caméra zoome sur le point `focus`, le calque étudié avance et les autres s'estompent. Les calques placés devant lui deviennent transparents pour laisser voir le fond. La clôture recouvre la scène en ivoire.
+
+Les cartels s'écrivent d'abord dans `scenes/<nom>/cartels.md`, avec leurs sources et leur niveau de fiabilité. Ils sont validés par Leila avant de passer dans `scene.json`. Un cartel dont les sources sont seulement de niveau C (presse, site non académique) reste hors de la visite.
 
 ## Garde-fous MAQNIN, à vérifier avant chaque publication
 
