@@ -13,6 +13,8 @@ from pathlib import Path
 
 from PIL import Image, ImageFilter
 
+LARGEUR_FICHE = 900  # largeur minimale d'un objet isolé
+
 LARGEUR_MAX = 1800
 
 
@@ -80,6 +82,31 @@ def main(scene_dir: str, sortie_dir: str) -> None:
             sortie / "fond-flou.jpg", quality=86, optimize=True)
         conf["fond_flou"] = {"fichier": "fond-flou.jpg", "voile": ff.get("voile", 0.5)}
         print("  - fond-flou.jpg : ambiance floutée")
+
+    # Objets isolés des fiches : image fournie (dossier objets/) ou découpe dans un calque.
+    for i, et in enumerate(conf.get("visite") or []):
+        f = et.get("fiche")
+        if not f:
+            continue
+        if f.get("image"):
+            im = Image.open(scene / "objets" / f["image"])
+            if f.get("detourer") and not a_de_la_transparence(im):
+                im = detourer(im)
+            etat = "objet fourni"
+        elif f.get("decoupe"):
+            im = Image.open(scene / "sources" / f["source"]).crop(tuple(f["decoupe"]))
+            etat = "découpé dans " + f["source"]
+        else:
+            sys.exit(f"ERREUR fiche {i + 1} : il faut \"image\" ou \"decoupe\".")
+        if im.width < LARGEUR_FICHE:  # agrandit les petites découpes, avec une légère accentuation
+            im = im.resize((LARGEUR_FICHE, round(im.height * LARGEUR_FICHE / im.width)), Image.LANCZOS)
+            im = im.filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=2))
+        transparent = im.mode == "RGBA" and a_de_la_transparence(im)
+        nom = f"fiche-{i + 1}." + ("png" if transparent else "jpg")
+        (im if transparent else im.convert("RGB")).save(sortie / nom, **({} if transparent else {"quality": 92}))
+        f["fichier"] = nom
+        f["detoure"] = transparent
+        print(f"  - {nom} : {etat}")
 
     # Transmet au montage la liste finale et le ratio des calques.
     conf["ratio"] = taille_ref[0] / taille_ref[1]

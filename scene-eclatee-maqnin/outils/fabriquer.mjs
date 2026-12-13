@@ -35,6 +35,18 @@ console.log('2. Page web');
 cpSync(join(RACINE, 'assets', 'fonts'), join(sortie, 'fonts'), { recursive: true });
 if (logoFichier && existsSync(logoFichier)) { cpSync(logoFichier, join(sortie, 'logo.png')); prete.logo = 'logo.png'; }
 else prete.logo = '';
+// Recette de style des fiches (principe de l'Atelier de styles, couleurs MAQNIN seulement).
+const CHARTE = ['#F5F0E8', '#1C1C22', '#C23B2A', '#C9BAA8', '#FFFFFF'];
+const ambiances = JSON.parse(readFileSync(join(RACINE, 'assets', 'ambiances.json'), 'utf8'));
+const recette = n => {
+  const r = ambiances[n];
+  if (!r || n.startsWith('_')) { alertes.push(`Ambiance inconnue : ${n}. « musee » est utilisée.`); return ambiances.musee; }
+  for (const k of ['fond', 'encre', 'accent', 'neutre'])
+    if (!CHARTE.includes(String(r[k]).toUpperCase())) alertes.push(`Ambiance ${n} : ${k} ${r[k]} hors charte MAQNIN.`);
+  return r;
+};
+prete.style = recette((conf.style && conf.style.ambiance) || 'musee');
+(prete.visite || []).forEach(et => { if (et.fiche) et.fiche.style = recette(et.fiche.ambiance || (conf.style && conf.style.ambiance) || 'musee'); });
 const json = JSON.stringify(prete).replace(/</g, '\\u003c');
 const titrePage = (conf.titre ? conf.titre + ' · ' : '') + 'MAQNIN';
 const html = readFileSync(join(RACINE, 'gabarit', 'page.html'), 'utf8')

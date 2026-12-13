@@ -83,6 +83,49 @@ body.musee .scene{position:fixed;inset:0;height:100vh;height:100lvh}
 .fin p{font-family:'EB Garamond',serif;font-size:clamp(20px,1.9vw,24px);line-height:1.55}
 .fin h3{font-size:14px;font-weight:500;margin:48px 0 8px;padding-top:20px;border-top:1px solid var(--sable)}
 .fin li{font-size:15px;line-height:1.5;margin:8px 0;list-style:none}
+/* ---------- fiche objet : l'élément isolé, comme dans un catalogue ---------- */
+.fiche{position:relative;z-index:10;min-height:100vh;min-height:100svh;background:var(--f-fond);color:var(--f-encre);
+  display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:clamp(28px,5vw,88px);
+  padding:clamp(56px,10vh,120px) clamp(20px,6vw,96px);overflow:hidden}
+.fiche .grain{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:var(--f-grain)}
+.fiche figure{position:relative;display:flex;justify-content:center}
+.fiche .cadre{position:relative;width:min(100%,520px);opacity:0;transform:translateY(40px) scale(.94);
+  transition:opacity .8s ease-out,transform 1s cubic-bezier(.2,.7,.2,1)}
+.fiche.vue .cadre{opacity:1;transform:none}
+.fiche .cadre img{display:block;width:100%;height:auto}
+.fiche .cadre.plat img{box-shadow:var(--f-ombre)}
+.fiche .cadre.detoure img{filter:drop-shadow(0 24px 30px rgba(0,0,0,.22))}
+.repere{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--f-encre);color:var(--f-fond);font:500 16px/44px 'Jost',sans-serif;text-align:center;
+  box-shadow:0 0 0 3px var(--f-fond);opacity:0;transform:scale(.6);transition:opacity .4s,transform .4s,background .2s}
+.fiche.vue .repere{opacity:1;transform:none}
+.repere[aria-pressed=true]{background:var(--f-accent);color:#fff}
+.repere:focus-visible{outline:2px solid var(--f-accent);outline-offset:4px}
+.notice{position:relative;max-width:520px;opacity:0;transform:translateY(24px);transition:opacity .8s .25s,transform .8s .25s}
+.fiche.vue .notice{opacity:1;transform:none}
+.notice .filet{width:36px;height:2px;background:var(--f-accent);margin-bottom:22px}
+.notice h2{font-family:'EB Garamond',serif;font-weight:500;font-size:clamp(34px,3.6vw,52px);line-height:1.04;margin-bottom:22px}
+.notice dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;padding:16px 0;margin-bottom:20px;
+  border-top:1px solid var(--f-neutre);border-bottom:1px solid var(--f-neutre);font-size:15px}
+.notice dt{font-weight:500}
+.notice p{font-size:17px;line-height:1.62}
+.notice ol{list-style:none;margin-top:22px;display:grid;gap:4px}
+.notice ol button{all:unset;cursor:pointer;display:flex;gap:14px;align-items:baseline;padding:8px 0;min-height:28px;font-size:16px;line-height:1.5}
+.notice ol button b{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--f-encre);font:500 13px/24px 'Jost';text-align:center}
+.notice ol button[aria-pressed=true] b{background:var(--f-accent);border-color:var(--f-accent);color:#fff}
+.notice ol button:focus-visible{outline:2px solid var(--f-accent);outline-offset:3px}
+.notice details{margin-top:22px;border-top:1px solid var(--f-neutre);padding-top:12px}
+.notice summary{cursor:pointer;font-size:14px;font-weight:500;min-height:44px;display:flex;align-items:center;list-style:none}
+.notice summary::-webkit-details-marker{display:none}
+.notice summary::after{content:'+';margin-left:auto;font-size:20px}
+.notice details[open] summary::after{content:'−'}
+.notice li{font-size:14px;line-height:1.5;margin:8px 0}
+.notice a{color:inherit;text-decoration-color:var(--f-accent);text-underline-offset:3px}
+@media (max-width: 899px){
+  .fiche{grid-template-columns:minmax(0,1fr);align-items:start}
+  .fiche .cadre{width:min(100%,420px)}
+}
+@media (prefers-reduced-motion: reduce){ .fiche .cadre,.fiche .notice,.repere{transition:none} }
 @media (max-width: 899px){
   .etape{align-items:flex-end;justify-content:center;padding:0 12px 14px}
   .cartel{padding:22px 22px 18px}
@@ -107,7 +150,7 @@ body.musee .scene{position:fixed;inset:0;height:100vh;height:100lvh}
 <section class="suite" id="suite"></section>
 
 <script>
-const SCENE = {"titre":"","sous_titre":"","legende":"","recit":"","sources":"","logo":"","cadrage":"contenir","fond_flou":{"fichier":"fond-flou.jpg","voile":0.5},"calques":[{"fichier":"01-fond.jpg","profondeur":0},{"fichier":"02-divan.png","profondeur":1},{"fichier":"03-femme-allongee.png","profondeur":2},{"fichier":"04-femme-assise.png","profondeur":3},{"fichier":"05-narguile.png","profondeur":4,"actif":false}],"eclatement":{"rotation_x":12,"rotation_y":30,"ecart":0.7,"profondeur":0.7,"echelle_depart":0.5},"video":{"duree":9},"visite":[{"calques":["01-fond.jpg"],"focus":[0.42,0.32],"zoom":1.35,"titre":"Le mur de faïence","texte":"Dans les maisons d'Alger de l'époque ottomane, les murs des patios et le bas des murs se couvraient de carreaux de faïence, souvent importés d'Italie, d'Espagne ou de Delft. Le palais Dar Mustapha Pacha, bâti vers 1798-1799, en compte plus de 500 000. Le mur de cette scène, aux motifs floraux bleus et ocre, reprend ce goût du décor de céramique, sans copier un modèle connu.","sources":[{"titre":"Dar Mustapha Pacha, Wikipédia","url":"https://en.wikipedia.org/wiki/Dar_Mustapha_Pacha"},{"titre":"Palais Mustapha Pacha, Le Routard","url":"https://www.routard.com/fr/guide/afrique/algerie/cote-algerienne/alger/palais-mustapha-pacha"}]},{"calques":["04-femme-assise.png"],"focus":[0.5,0.44],"zoom":1.9,"titre":"La veste","texte":"Sa veste ouverte, bordée d'or et ponctuée de boutons dorés, évoque la ghlila : une veste algéroise de velours ou de brocart, brodée de fils d'or, au large décolleté. Au XIXe siècle, la ghlila donne naissance au karakou, une veste cintrée pensée d'emblée comme tenue de cérémonie. Les manches transparentes rappellent l'usage de porter la veste sur une chemise fine aux manches de tulle brodé.","sources":[{"titre":"Ghlila, Wikipédia","url":"https://en.wikipedia.org/wiki/Ghlila"},{"titre":"Karakou, Wikipédia","url":"https://en.wikipedia.org/wiki/Karakou"},{"titre":"Tenue traditionnelle de femme juive en Algérie, Constantine, MAHJ","url":"https://mahj.org/en/decouvrir-collections-oeuvres-clefs/traditional-costume-jewish-woman-algeria"},{"titre":"Le karakou algérois, Algérie360","url":"https://www.algerie360.com/le-karakou-algerois-2/"},{"titre":"Leyla Belkaïd, Algéroises. Histoire d'un costume méditerranéen, Edisud, 1998"}]},{"calques":["03-femme-allongee.png","04-femme-assise.png"],"focus":[0.62,0.3],"zoom":1.55,"titre":"Les deux femmes","texte":"L'une veille, l'autre s'est endormie. Ici, rien ne se donne en spectacle : c'est un après-midi ordinaire, une intimité entre deux femmes, dans la fraîcheur d'une pièce carrelée."}],"cloture":{"titre":"À propos de cette image","texte":"En 1834, Eugène Delacroix expose Femmes d'Alger dans leur appartement. Il l'a peinte après avoir pu entrer, à Alger en 1832, dans un intérieur fermé aux regards étrangers. Le tableau, aujourd'hui au Louvre, a longtemps fixé l'image des Algéroises vues de l'extérieur. Cette scène reprend ce décor pour retourner la question : qui regarde, et pour raconter quoi ?","sources":[{"titre":"Notice Joconde, Louvre INV 3824","url":"https://pop.culture.gouv.fr/notice/joconde/000PE000939"},{"titre":"Les Femmes d'Alger de Delacroix retrouvent leurs couleurs, Louvre","url":"https://www.louvre.fr/decouvrir/vie-du-musee/les-femmes-d-alger-de-delacroix-retrouvent-leurs-couleurs"},{"titre":"Women of Algiers, Wikipédia","url":"https://en.wikipedia.org/wiki/Women_of_Algiers"}]},"ratio":0.7372013651877133};
+const SCENE = {"titre":"","sous_titre":"","legende":"","recit":"","sources":"","logo":"","cadrage":"contenir","fond_flou":{"fichier":"fond-flou.jpg","voile":0.5},"calques":[{"fichier":"01-fond.jpg","profondeur":0},{"fichier":"02-divan.png","profondeur":1},{"fichier":"03-femme-allongee.png","profondeur":2},{"fichier":"04-femme-assise.png","profondeur":3},{"fichier":"05-narguile.png","profondeur":4,"actif":false}],"eclatement":{"rotation_x":12,"rotation_y":30,"ecart":0.7,"profondeur":0.7,"echelle_depart":0.5},"video":{"duree":9},"visite":[{"calques":["01-fond.jpg"],"focus":[0.42,0.32],"zoom":1.35,"titre":"Le mur de faïence","texte":"Dans les maisons d'Alger de l'époque ottomane, les murs des patios et le bas des murs se couvraient de carreaux de faïence, souvent importés d'Italie, d'Espagne ou de Delft. Le palais Dar Mustapha Pacha, bâti vers 1798-1799, en compte plus de 500 000. Le mur de cette scène, aux motifs floraux bleus et ocre, reprend ce goût du décor de céramique, sans copier un modèle connu.","sources":[{"titre":"Dar Mustapha Pacha, Wikipédia","url":"https://en.wikipedia.org/wiki/Dar_Mustapha_Pacha"},{"titre":"Palais Mustapha Pacha, Le Routard","url":"https://www.routard.com/fr/guide/afrique/algerie/cote-algerienne/alger/palais-mustapha-pacha"}]},{"titre":"Le carreau","texte":"Chaque carreau porte une fleur centrale et, sur ses bords, des fragments de motifs. Posés côte à côte, ces fragments se rejoignent et dessinent un réseau continu sur tout le mur. Dans les maisons d'Alger de l'époque ottomane, les revêtements de faïence, souvent importés d'Italie, d'Espagne ou de Delft, couvraient les patios et le bas des murs.","sources":[{"titre":"Dar Mustapha Pacha, Wikipédia","url":"https://en.wikipedia.org/wiki/Dar_Mustapha_Pacha"},{"titre":"Palais Mustapha Pacha, Le Routard","url":"https://www.routard.com/fr/guide/afrique/algerie/cote-algerienne/alger/palais-mustapha-pacha"}],"fiche":{"source":"01-fond.jpg","decoupe":[400,463,521,580],"ambiance":"musee","alt":"Un carreau de faïence au décor floral bleu et ocre","champs":[{"nom":"Dans la scène","valeur":"Mur du fond, au-dessus de la banquette"},{"nom":"Décor","valeur":"Floral, bleu et ocre sur fond clair"},{"nom":"Statut","valeur":"Détail d'une image de création, sans modèle historique identifié"}],"reperes":[{"x":0.5,"y":0.5,"texte":"La fleur centrale, à quatre pétales bleus."},{"x":0.07,"y":0.5,"texte":"Une demi-rosace : elle se complète avec le carreau voisin."},{"x":0.25,"y":0.25,"texte":"Une chaîne en diagonale, qui relie les fleurs d'un carreau à l'autre."}],"fichier":"fiche-2.jpg","detoure":false,"style":{"nom":"Musée","fond":"#FFFFFF","encre":"#1C1C22","accent":"#C23B2A","neutre":"#C9BAA8","grain":0,"ombre":"douce"}}},{"calques":["04-femme-assise.png"],"focus":[0.5,0.44],"zoom":1.9,"titre":"La veste","texte":"Sa veste ouverte, bordée d'or et ponctuée de boutons dorés, évoque la ghlila : une veste algéroise de velours ou de brocart, brodée de fils d'or, au large décolleté. Au XIXe siècle, la ghlila donne naissance au karakou, une veste cintrée pensée d'emblée comme tenue de cérémonie. Les manches transparentes rappellent l'usage de porter la veste sur une chemise fine aux manches de tulle brodé.","sources":[{"titre":"Ghlila, Wikipédia","url":"https://en.wikipedia.org/wiki/Ghlila"},{"titre":"Karakou, Wikipédia","url":"https://en.wikipedia.org/wiki/Karakou"},{"titre":"Tenue traditionnelle de femme juive en Algérie, Constantine, MAHJ","url":"https://mahj.org/en/decouvrir-collections-oeuvres-clefs/traditional-costume-jewish-woman-algeria"},{"titre":"Le karakou algérois, Algérie360","url":"https://www.algerie360.com/le-karakou-algerois-2/"},{"titre":"Leyla Belkaïd, Algéroises. Histoire d'un costume méditerranéen, Edisud, 1998"}]},{"calques":["03-femme-allongee.png","04-femme-assise.png"],"focus":[0.62,0.3],"zoom":1.55,"titre":"Les deux femmes","texte":"L'une veille, l'autre s'est endormie. Ici, rien ne se donne en spectacle : c'est un après-midi ordinaire, une intimité entre deux femmes, dans la fraîcheur d'une pièce carrelée."}],"cloture":{"titre":"À propos de cette image","texte":"En 1834, Eugène Delacroix expose Femmes d'Alger dans leur appartement. Il l'a peinte après avoir pu entrer, à Alger en 1832, dans un intérieur fermé aux regards étrangers. Le tableau, aujourd'hui au Louvre, a longtemps fixé l'image des Algéroises vues de l'extérieur. Cette scène reprend ce décor pour retourner la question : qui regarde, et pour raconter quoi ?","sources":[{"titre":"Notice Joconde, Louvre INV 3824","url":"https://pop.culture.gouv.fr/notice/joconde/000PE000939"},{"titre":"Les Femmes d'Alger de Delacroix retrouvent leurs couleurs, Louvre","url":"https://www.louvre.fr/decouvrir/vie-du-musee/les-femmes-d-alger-de-delacroix-retrouvent-leurs-couleurs"},{"titre":"Women of Algiers, Wikipédia","url":"https://en.wikipedia.org/wiki/Women_of_Algiers"}]},"style":{"nom":"Musée","fond":"#FFFFFF","encre":"#1C1C22","accent":"#C23B2A","neutre":"#C9BAA8","grain":0,"ombre":"douce"},"ratio":0.7372013651877133};
 
 // ---------- réglages ----------
 // ecart : décalage latéral entre premier et dernier calque, en fraction de la largeur.
@@ -168,10 +211,54 @@ const sourcesHTML = (liste) => {
   return ul;
 };
 const visiteEl = document.getElementById('visite'), finEl = document.getElementById('fin');
+const GRAIN = "url(\"data:image/svg+xml;utf8," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .11  0 0 0 0 .11  0 0 0 0 .13  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(#n)'/></svg>") + "\")";
+const el = (tag, props = {}) => Object.assign(document.createElement(tag), props);
+function construireFiche(et, i) {
+  const f = et.fiche, st = f.style || SCENE.style || {};
+  const sec = el('section', {className: 'fiche'}); sec.dataset.i = i;
+  sec.style.setProperty('--f-fond', st.fond); sec.style.setProperty('--f-encre', st.encre);
+  sec.style.setProperty('--f-accent', st.accent); sec.style.setProperty('--f-neutre', st.neutre);
+  sec.style.setProperty('--f-grain', st.grain || 0);
+  sec.style.setProperty('--f-ombre', st.ombre === 'aucune' ? 'none' : '0 28px 60px rgba(0,0,0,.22), 0 4px 10px rgba(0,0,0,.12)');
+  if (st.grain) { const g = el('div', {className: 'grain'}); g.style.backgroundImage = GRAIN; sec.appendChild(g); }
+  // L'objet et ses repères
+  const fig = el('figure'), cadre = el('div', {className: 'cadre ' + (f.detoure ? 'detoure' : 'plat')});
+  cadre.appendChild(el('img', {src: 'calques/' + f.fichier, alt: f.alt || et.titre || ''}));
+  const reperes = f.reperes || [], boutons = [], lignes = [];
+  const activer = k => { boutons.forEach((b, j) => b.setAttribute('aria-pressed', String(j === k))); lignes.forEach((b, j) => b.setAttribute('aria-pressed', String(j === k))); };
+  reperes.forEach((r, k) => {
+    const b = el('button', {className: 'repere', textContent: k + 1});
+    b.style.left = r.x * 100 + '%'; b.style.top = r.y * 100 + '%'; b.style.transitionDelay = (.6 + k * .12) + 's';
+    b.setAttribute('aria-label', `Repère ${k + 1} : ${r.texte}`); b.setAttribute('aria-pressed', 'false');
+    b.onclick = () => activer(k); boutons.push(b); cadre.appendChild(b);
+  });
+  fig.appendChild(cadre); sec.appendChild(fig);
+  // La notice
+  const n = el('div', {className: 'notice'});
+  n.appendChild(el('div', {className: 'filet'}));
+  if (et.titre) n.appendChild(el('h2', {textContent: et.titre}));
+  const champs = (f.champs || []).filter(c => c.valeur);
+  if (champs.length) { const dl = el('dl'); champs.forEach(c => { dl.appendChild(el('dt', {textContent: c.nom})); dl.appendChild(el('dd', {textContent: c.valeur})); }); n.appendChild(dl); }
+  if (et.texte) n.appendChild(el('p', {textContent: et.texte}));
+  if (reperes.length) {
+    const ol = el('ol');
+    reperes.forEach((r, k) => { const li = el('li'), b = el('button'); b.setAttribute('aria-pressed', 'false');
+      b.appendChild(el('b', {textContent: k + 1})); b.appendChild(el('span', {textContent: r.texte}));
+      b.onclick = () => activer(k); lignes.push(b); li.appendChild(b); ol.appendChild(li); });
+    n.appendChild(ol);
+  }
+  if (et.sources && et.sources.length) {
+    const det = el('details'); det.appendChild(el('summary', {textContent: `Sources (${et.sources.length})`}));
+    det.appendChild(sourcesHTML(et.sources)); n.appendChild(det);
+  }
+  sec.appendChild(n);
+  return sec;
+}
 let etapeActive = -1;
 if (VISITE) {
   document.body.classList.add('musee');
   VISITE.forEach((et, i) => {
+    if (et.fiche) { visiteEl.appendChild(construireFiche(et, i)); return; }
     const sec = document.createElement('section'); sec.className = 'etape'; sec.dataset.i = i;
     const art = document.createElement('article'); art.className = 'cartel';
     art.appendChild(Object.assign(document.createElement('div'), {className: 'filet'}));
@@ -186,7 +273,9 @@ if (VISITE) {
   });
   const io = new IntersectionObserver(entrees => entrees.forEach(en => { if (en.isIntersecting) etapeActive = +en.target.dataset.i; }),
     {rootMargin: '-45% 0px -45% 0px'});
-  visiteEl.querySelectorAll('.etape').forEach(e => io.observe(e));
+  visiteEl.querySelectorAll('.etape, .fiche').forEach(e => io.observe(e));
+  const ioVue = new IntersectionObserver(en => en.forEach(e => { if (e.isIntersecting) e.target.classList.add('vue'); }), {threshold: .25});
+  visiteEl.querySelectorAll('.fiche').forEach(e => ioVue.observe(e));
   const cl = SCENE.cloture;
   if (cl && (cl.titre || cl.texte)) {
     const col = document.createElement('div'); col.className = 'col';
@@ -206,6 +295,7 @@ function cibleVisite() {
   const cible = {tx: 0, ty: 0, s: 1, sombre: 0, calques: calques.map(() => ({avance: 0, eclat: 1, opacite: 1}))};
   if (!VISITE || etapeActive < 0) return cible;
   const et = VISITE[etapeActive];
+  if (et.fiche) return cible;
   const s = et.zoom || 1, f = et.focus || [.5, .5];
   // Le point fixé se place à gauche sur ordinateur, en haut sur téléphone ; le cartel occupe le reste.
   const sx = large ? W * .3 : W / 2, sy = large ? H / 2 : H * .3;

@@ -68,6 +68,62 @@
       ]
     },
     {
+      "titre": "Le carreau",
+      "texte": "Chaque carreau porte une fleur centrale et, sur ses bords, des fragments de motifs. Posés côte à côte, ces fragments se rejoignent et dessinent un réseau continu sur tout le mur. Dans les maisons d'Alger de l'époque ottomane, les revêtements de faïence, souvent importés d'Italie, d'Espagne ou de Delft, couvraient les patios et le bas des murs.",
+      "sources": [
+        {
+          "titre": "Dar Mustapha Pacha, Wikipédia",
+          "url": "https://en.wikipedia.org/wiki/Dar_Mustapha_Pacha"
+        },
+        {
+          "titre": "Palais Mustapha Pacha, Le Routard",
+          "url": "https://www.routard.com/fr/guide/afrique/algerie/cote-algerienne/alger/palais-mustapha-pacha"
+        }
+      ],
+      "fiche": {
+        "source": "01-fond.jpg",
+        "decoupe": [
+          400,
+          463,
+          521,
+          580
+        ],
+        "ambiance": "musee",
+        "alt": "Un carreau de faïence au décor floral bleu et ocre",
+        "champs": [
+          {
+            "nom": "Dans la scène",
+            "valeur": "Mur du fond, au-dessus de la banquette"
+          },
+          {
+            "nom": "Décor",
+            "valeur": "Floral, bleu et ocre sur fond clair"
+          },
+          {
+            "nom": "Statut",
+            "valeur": "Détail d'une image de création, sans modèle historique identifié"
+          }
+        ],
+        "reperes": [
+          {
+            "x": 0.5,
+            "y": 0.5,
+            "texte": "La fleur centrale, à quatre pétales bleus."
+          },
+          {
+            "x": 0.07,
+            "y": 0.5,
+            "texte": "Une demi-rosace : elle se complète avec le carreau voisin."
+          },
+          {
+            "x": 0.25,
+            "y": 0.25,
+            "texte": "Une chaîne en diagonale, qui relie les fleurs d'un carreau à l'autre."
+          }
+        ]
+      }
+    },
+    {
       "calques": [
         "04-femme-assise.png"
       ],
@@ -131,5 +187,8 @@
         "url": "https://en.wikipedia.org/wiki/Women_of_Algiers"
       }
     ]
+  },
+  "style": {
+    "ambiance": "musee"
   }
 }

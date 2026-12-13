@@ -1,0 +1,6 @@
+{
+  "_note": "Ambiances MAQNIN des fiches objets. Seules les couleurs de la charte sont admises ; les polices sont fixes (EB Garamond + Jost).",
+  "musee":   { "nom": "Musée",   "fond": "#FFFFFF", "encre": "#1C1C22", "accent": "#C23B2A", "neutre": "#C9BAA8", "grain": 0,    "ombre": "douce" },
+  "estampe": { "nom": "Estampe", "fond": "#F5F0E8", "encre": "#1C1C22", "accent": "#C23B2A", "neutre": "#C9BAA8", "grain": 0.35, "ombre": "douce" },
+  "nuit":    { "nom": "Nuit",    "fond": "#1C1C22", "encre": "#F5F0E8", "accent": "#C23B2A", "neutre": "#C9BAA8", "grain": 0.15, "ombre": "aucune" }
+}
