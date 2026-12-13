@@ -25,6 +25,9 @@ body{font-family:'Jost',sans-serif;font-weight:400;-webkit-font-smoothing:antial
 body.video .piste{height:100vh}
 body.video .scene{position:fixed;inset:0;height:100vh}
 
+.ambiance{position:absolute;inset:-8%;will-change:transform}
+.ambiance img{width:100%;height:100%;object-fit:cover;display:block}
+.ambiance .voile-ambiance{position:absolute;inset:0;background:radial-gradient(80% 70% at 50% 45%, rgba(28,28,34,.25), rgba(28,28,34,.85))}
 .boite{position:absolute;left:50%;top:50%;transform-style:preserve-3d;will-change:transform}
 .calque{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform,filter}
 .calque img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
@@ -59,6 +62,7 @@ body.video .indice{display:none}
 <body>
 <div class="piste">
   <div class="scene" id="scene">
+    <div class="ambiance" id="ambiance"><img alt=""><div class="voile-ambiance" id="voileAmbiance"></div></div>
     <div class="boite" id="boite"></div>
     <div class="voile" id="voile"></div>
     <header class="entete" id="entete"></header>
@@ -93,6 +97,10 @@ const els = calques.map((c, i) => {
 });
 
 // Un champ vide = l'élément n'existe pas.
+const ambiance = document.getElementById('ambiance');
+if (SCENE.fond_flou) ambiance.querySelector('img').src = 'calques/' + SCENE.fond_flou.fichier;
+else ambiance.remove();
+const voileA = document.getElementById('voileAmbiance');
 const entete = document.getElementById('entete');
 if (SCENE.logo) { const l = new Image(); l.src = SCENE.logo; l.alt = 'MAQNIN'; entete.appendChild(l); }
 else entete.remove();
@@ -161,6 +169,11 @@ function rendre(p, flot = 0, txt = 0) {
     if (c.fond) c.el.style.boxShadow = `0 ${40 * x}px ${90 * x}px rgba(0,0,0,${.55 * x})`;
     else c.el.style.filter = x > .01 ? `drop-shadow(0 ${26 * x}px ${30 * x}px rgba(0,0,0,${.6 * x}))` : 'none';
   });
+  // L'ambiance glisse à l'inverse de la pile et s'éclaircit quand la scène s'assemble.
+  if (ambiance.isConnected) {
+    ambiance.style.transform = `translate(${-ry * .5}px, ${rx * .4}px) scale(${1.06 - .04 * e})`;
+    voileA.style.opacity = SCENE.fond_flou.voile + (1 - SCENE.fond_flou.voile) * x * .6;
+  }
   const t = lisse(borne(txt));
   if (texte.isConnected) { texte.style.opacity = t; texte.style.transform = `translateY(${(1 - t) * 18}px)`; }
   const v = document.getElementById('voile'); if (v) v.style.opacity = t;

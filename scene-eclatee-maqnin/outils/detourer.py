@@ -11,7 +11,7 @@ import json
 import sys
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageFilter
 
 LARGEUR_MAX = 1800
 
@@ -34,6 +34,7 @@ def main(scene_dir: str, sortie_dir: str) -> None:
     conf = json.loads((scene / "scene.json").read_text(encoding="utf-8"))
 
     taille_ref = None
+    fond_source = min(conf["calques"], key=lambda c: c["profondeur"])["fichier"]
     for c in sorted(conf["calques"], key=lambda c: c["profondeur"]):
         if c.get("actif") is False:
             print(f"  - {c['fichier']} : désactivé, ignoré")
@@ -66,6 +67,19 @@ def main(scene_dir: str, sortie_dir: str) -> None:
             im.save(cible, optimize=True)
         c["fichier"] = cible.name
         print(f"  - {cible.name} : {etat}")
+
+    # Fond flou d'ambiance, plein écran derrière la pile 3D.
+    ff = conf.get("fond_flou")
+    if ff:
+        ff = {} if ff is True else ff
+        src = scene / "sources" / ff.get("calque", fond_source)
+        im = Image.open(src).convert("RGB")
+        petit = im.resize((240, round(im.height * 240 / im.width)), Image.LANCZOS)
+        petit = petit.filter(ImageFilter.GaussianBlur(ff.get("flou", 2.5)))
+        petit.resize((1200, round(1200 * im.height / im.width)), Image.BICUBIC).save(
+            sortie / "fond-flou.jpg", quality=86, optimize=True)
+        conf["fond_flou"] = {"fichier": "fond-flou.jpg", "voile": ff.get("voile", 0.4)}
+        print("  - fond-flou.jpg : ambiance floutée")
 
     # Transmet au montage la liste finale et le ratio des calques.
     conf["ratio"] = taille_ref[0] / taille_ref[1]

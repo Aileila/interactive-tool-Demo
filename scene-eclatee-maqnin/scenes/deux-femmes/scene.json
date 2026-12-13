@@ -6,6 +6,7 @@
   "sources": "",
   "logo": "MAQNIN_lockup_ivoire.png",
   "cadrage": "contenir",
+  "fond_flou": { "calque": "01-fond.jpg", "flou": 2.5, "voile": 0.4 },
   "calques": [
     { "fichier": "01-fond.jpg", "profondeur": 0 },
     { "fichier": "02-divan.png", "profondeur": 1 },
