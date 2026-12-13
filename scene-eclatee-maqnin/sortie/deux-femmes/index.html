@@ -27,7 +27,7 @@ body.video .scene{position:fixed;inset:0;height:100vh}
 
 .ambiance{position:absolute;inset:-8%;will-change:transform}
 .ambiance img{width:100%;height:100%;object-fit:cover;display:block}
-.ambiance .voile-ambiance{position:absolute;inset:0;background:radial-gradient(80% 70% at 50% 45%, rgba(28,28,34,.25), rgba(28,28,34,.85))}
+.ambiance .voile-ambiance{position:absolute;inset:0;background:radial-gradient(90% 80% at 50% 45%, rgba(28,28,34,0) 40%, rgba(28,28,34,.6))}
 .boite{position:absolute;left:50%;top:50%;transform-style:preserve-3d;will-change:transform}
 .calque{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform,filter}
 .calque img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
@@ -73,7 +73,7 @@ body.video .indice{display:none}
 <section class="suite" id="suite"></section>
 
 <script>
-const SCENE = {"titre":"","sous_titre":"","legende":"","recit":"","sources":"","logo":"","cadrage":"contenir","fond_flou":{"fichier":"fond-flou.jpg","voile":0.4},"calques":[{"fichier":"01-fond.jpg","profondeur":0},{"fichier":"02-divan.png","profondeur":1},{"fichier":"03-femme-allongee.png","profondeur":2},{"fichier":"04-femme-assise.png","profondeur":3},{"fichier":"05-narguile.png","profondeur":4,"actif":false}],"eclatement":{"rotation_x":12,"rotation_y":30,"ecart":0.7,"profondeur":0.7,"echelle_depart":0.5},"video":{"duree":9},"ratio":0.7372013651877133};
+const SCENE = {"titre":"","sous_titre":"","legende":"","recit":"","sources":"","logo":"","cadrage":"contenir","fond_flou":{"fichier":"fond-flou.jpg","voile":0.5},"calques":[{"fichier":"01-fond.jpg","profondeur":0},{"fichier":"02-divan.png","profondeur":1},{"fichier":"03-femme-allongee.png","profondeur":2},{"fichier":"04-femme-assise.png","profondeur":3},{"fichier":"05-narguile.png","profondeur":4,"actif":false}],"eclatement":{"rotation_x":12,"rotation_y":30,"ecart":0.7,"profondeur":0.7,"echelle_depart":0.5},"video":{"duree":9},"ratio":0.7372013651877133};
 
 // ---------- réglages ----------
 // ecart : décalage latéral entre premier et dernier calque, en fraction de la largeur.
@@ -172,7 +172,7 @@ function rendre(p, flot = 0, txt = 0) {
   // L'ambiance glisse à l'inverse de la pile et s'éclaircit quand la scène s'assemble.
   if (ambiance.isConnected) {
     ambiance.style.transform = `translate(${-ry * .5}px, ${rx * .4}px) scale(${1.06 - .04 * e})`;
-    voileA.style.opacity = SCENE.fond_flou.voile + (1 - SCENE.fond_flou.voile) * x * .6;
+    voileA.style.opacity = SCENE.fond_flou.voile + (1 - SCENE.fond_flou.voile) * x * .25;
   }
   const t = lisse(borne(txt));
   if (texte.isConnected) { texte.style.opacity = t; texte.style.transform = `translateY(${(1 - t) * 18}px)`; }

@@ -31,7 +31,7 @@ L'effet : les calques d'une image flottent en 3D devant leur propre décor flout
 | `titre`, `sous_titre`, `legende` | Textes superposés à la scène assemblée. EB Garamond pour le titre, Jost pour la légende. |
 | `recit`, `sources` | Paragraphe sous la scène, sur la page web seulement. Pas de récit sans source. |
 | `logo` | Nom du fichier logo dans `assets/logo/`. Version ivoire, car le fond est encre. |
-| `fond_flou` | Ambiance plein écran derrière la pile : `calque` (fond utilisé, le fond de la scène par défaut), `flou` (2,5 garde les motifs lisibles, 10 donne un simple halo de couleur), `voile` (assombrissement encre, de 0 à 1). Retirer le champ pour revenir à l'aplat encre. |
+| `fond_flou` | Ambiance plein écran derrière la pile : `calque` (fond utilisé, le fond de la scène par défaut), `flou` (2,5 garde les motifs lisibles, 10 donne un simple halo de couleur), `voile` (assombrissement des bords, de 0 à 1 ; 0,5 par défaut). Retirer le champ pour revenir à l'aplat encre. |
 | `cadrage` | `contenir` (la scène entière est visible) ou `couvrir` (elle remplit l'écran et ses bords sont rognés). |
 | `calques` | `fichier`, `profondeur` (0 = fond) et `actif: false` pour écarter un calque sans le supprimer. |
 | `eclatement` | `rotation_x`, `rotation_y` (inclinaison en degrés), `ecart` (décalage latéral), `profondeur` (écart en Z), `echelle_depart`. |

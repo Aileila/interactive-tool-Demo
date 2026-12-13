@@ -78,7 +78,7 @@ def main(scene_dir: str, sortie_dir: str) -> None:
         petit = petit.filter(ImageFilter.GaussianBlur(ff.get("flou", 2.5)))
         petit.resize((1200, round(1200 * im.height / im.width)), Image.BICUBIC).save(
             sortie / "fond-flou.jpg", quality=86, optimize=True)
-        conf["fond_flou"] = {"fichier": "fond-flou.jpg", "voile": ff.get("voile", 0.4)}
+        conf["fond_flou"] = {"fichier": "fond-flou.jpg", "voile": ff.get("voile", 0.5)}
         print("  - fond-flou.jpg : ambiance floutée")
 
     # Transmet au montage la liste finale et le ratio des calques.
