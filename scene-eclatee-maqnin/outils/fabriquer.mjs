@@ -23,7 +23,8 @@ if (!conf.logo) alertes.push('Aucun logo déclaré : une création MAQNIN porte 
 
 // 2. Calques
 console.log(`\n1. Calques (${nom})`);
-rmSync(sortie, { recursive: true, force: true });
+// Les vidéos déjà filmées sont gardées : seuls calques, polices et page sont refaits.
+for (const d of ['calques', 'fonts', 'index.html']) rmSync(join(sortie, d), { recursive: true, force: true });
 mkdirSync(sortie, { recursive: true });
 execFileSync('python3', ['-I', join(RACINE, 'outils', 'detourer.py'), sceneDir, sortie], { stdio: 'inherit' });
 const prete = JSON.parse(readFileSync(join(sortie, 'scene.prete.json'), 'utf8'));
